@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+<TargetFramework>netstandard2.1</TargetFramework>
+<Game Condition="'$(Game)'==''">C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag</Game>
+</PropertyGroup>
+<ItemGroup><Compile Remove="Colossal-Source/**/*.cs" />
+<Reference Include="$(Game)\BepInEx\core\BepInEx.dll;$(Game)\Gorilla Tag_Data\Managed\UnityEngine*.dll;$(Game)\Gorilla Tag_Data\Managed\Unity.TextMeshPro.dll;$(Game)\Gorilla Tag_Data\Managed\Assembly-CSharp.dll;$(Game)\Gorilla Tag_Data\Managed\Unity.InputSystem.dll;$(Game)\Gorilla Tag_Data\Managed\Unity.Collections.dll;$(Game)\Gorilla Tag_Data\Managed\PhotonUnityNetworking.dll" Private="false"/>
+</ItemGroup>
+</Project>
+
+
+
