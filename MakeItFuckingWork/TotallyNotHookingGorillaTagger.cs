@@ -1,4 +1,4 @@
-﻿
+
 using BepInEx;
 using HarmonyLib;
 using System.Reflection;
@@ -22,15 +22,15 @@ namespace Colossal.Patches
 
         BepInPatch()
         {
-            new Harmony("ColossusYTTV.ColossalEmotes").PatchAll(Assembly.GetExecutingAssembly());
+            HarmonyPatches.ApplyHarmonyPatches();
         }
 
         public static void CreateBepInPatch()
         {
             if (gameob == null)
                 gameob = new GameObject();
-            gameob.name = "ColossalEmotes";
-            gameob.AddComponent<Plugin>();
+            gameob.name = "Pulse Emotes";
+            if (!gameob.GetComponent<Plugin>()) gameob.AddComponent<Plugin>();
             UnityEngine.Object.DontDestroyOnLoad(gameob);
         }
     }
